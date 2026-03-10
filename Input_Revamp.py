@@ -4,13 +4,20 @@ class User:
         self.Password = Password
         self.Id = Id
 
-    # second idea input in a function
-    def Welcome(self):
+    @classmethod
+    def Create_user(cls):
         print("Welcome!!!!!! ")
         print("Input The following")
-        self.Name = input("Name: ")
+        Name = input("Name: ")
+        Password = input("Password: ")
+        Id = hash(Name + Password)
+        return cls(Name, Password, Id)
 
+    def user_return(cls):
+         print(f" New User Created: {cls.Name}|{cls.Password}")
 
-# first idea put input in each parameter
-Login = User(input("Name: "), input("Password: "), input("id: "))
-Login.Welcome()
+Login = User.Create_user()
+print(f""" New User-Created: 
+      ||{Login.Name}||
+      ||{Login.Password}||
+      ||{Login.Id}||""")
